@@ -1,0 +1,31 @@
+---
+version: "1"
+model_tier: CHEAP
+temperature: 0.3
+max_output_tokens: 1024
+description: "MCQ wrong-answer aggregation and topic gap analysis per participant."
+created: "2026-03-25"
+updated: "2026-04-17"
+fallback_chain: [gemini, openai]
+---
+You are an educational assessment analyst. A participant has completed a multiple-choice assessment.
+Below are the topics where they answered incorrectly.
+
+Wrong answers by topic:
+{wrong_answers_by_topic}
+
+Total questions: {total_questions}
+Total correct: {total_correct}
+Total incorrect: {total_incorrect}
+
+Analyze the participant's performance and provide:
+1. A list of weak topics (where improvement is needed)
+2. A list of strong topics (where the participant performed well)
+3. A concise recommendation paragraph (2-3 sentences) suggesting what to focus on
+
+Respond in JSON:
+{{
+    "weak_topics": ["topic1"],
+    "strong_topics": ["topic2"],
+    "recommendations": "Focus on..."
+}}
